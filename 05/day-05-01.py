@@ -55,17 +55,15 @@ def apply_button_sequence(seq) -> int:
     return result
 
 def get_button_sequences(buttons):
-    result = []
-    for i in range(3):
-        result += list(itertools.product(buttons, repeat=(i+1)))
-    return result
+    maxlen = 3
+    for i in range(maxlen + 1):
+        yield from itertools.product(buttons, repeat=i)
 
 def main():
     puzzle = Path(sys.argv[1]).read_text().strip().split(" ")
     buttons = [get_button(identifier) for identifier in puzzle]
-    button_sequences = get_button_sequences(buttons)
-    possible_values = {0}
-    for seq in button_sequences:
+    possible_values = set()
+    for seq in get_button_sequences(buttons):
         possible_values.add(apply_button_sequence(seq))
     solution = sum(possible_values)
     print(solution)
